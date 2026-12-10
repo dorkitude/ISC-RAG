@@ -72,17 +72,24 @@ stack on accuracy within statistical noise, at materially lower query cost,
 with validated provenance.**
 
 Query-path token accounting for the full CR stack (measured from stored
-units and provider-reported usage): the reranking leg scores the top-50
-contextualized candidates at a mean 916 tokens each ≈ **45.8k reranker
-tokens per query**, plus a 1,848-token answer read — ≈ 47.7k tokens per
-query versus 2,233 for the fact path: **≈21× the query-path tokens**. Caveat:
-the reranker is an 8B model with a lower per-token price than the answer
-model, so the dollar multiple is smaller than the token multiple but remains
-large; the fact path needs no reranker at all (its bonus rerank arm changed
-nothing). Ingest accounting: contextualization consumed ≈1.2M tokens for
-this sample (0.91M transcript + 0.23M chunk + outputs); fact extraction's
-ingest cost is higher, which is precisely the amortization trade the ISC
-cost model prices.
+units and provider-reported usage): on the **development sample** (n = 100),
+the reranking leg scores 50 contextualized candidates at a mean 916 tokens
+each ≈ **45.8k reranker tokens per query**, plus a **1,848-token** answer read
+— ≈ 47.7k tokens per query versus **2,233** for the fact path: **≈21× the
+query-path tokens**. On the **held-out sample** (n = 499; see
+`docs/heldout-500-results-20260726.md` and
+`experiments/unified-cost-accounting-20261210.md`), the metered answer reads
+are **1,824 tokens** (`ctx-full-stack@2,048`) versus **2,211 tokens**
+(`facts@2,048`), with direct provider-metered held-out reranking recorded
+separately. Caveat: the reranker is an 8B model with a lower per-token price
+than the answer model, so the dollar multiple is smaller than the token
+multiple but remains large; the fact path needs no reranker at all (its bonus
+rerank arm changed nothing). Ingest accounting: contextualization consumed
+≈1.2M tokens **for this 100-document development sample** (0.91M transcript +
+0.23M chunk + outputs; held-out 500 contextualization across 1,485 chunks is
+reconstructed separately in `experiments/unified-cost-accounting-20261210.md`);
+fact extraction's ingest cost is higher, which is precisely the amortization
+trade the ISC cost model prices.
 
 *Ingest-figure reconciliation (2026-10-16).* Findings item 5 originally said
 ≈2.3M; that line predates this section and was not updated when it was added
